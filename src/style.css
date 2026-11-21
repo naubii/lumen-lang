@@ -1,0 +1,307 @@
+:root {
+  --bg: #0f0e17;
+  --surface: #191827;
+  --surface-2: #211f33;
+  --text: #d6d4e4;
+  --muted: #8f8ca3;
+  --border: #2d2b40;
+  --accent: #9d91ff;
+  --error: #ff7a80;
+  --mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  --code-size: 14px;
+  --code-line: 21px;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.top,
+.workspace,
+.reference,
+.foot {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  padding-top: 24px;
+  padding-bottom: 16px;
+}
+
+.top h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 2rem;
+}
+
+.top p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+select,
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #120f2a;
+  font-weight: 700;
+}
+
+button[aria-busy='true'] {
+  opacity: 0.6;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 16px;
+}
+
+.editor-wrap,
+.output-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.editor-wrap {
+  display: flex;
+  height: 560px;
+}
+
+.gutter {
+  flex: none;
+  width: 44px;
+  padding: 14px 8px 14px 0;
+  overflow: hidden;
+  background: var(--surface-2);
+  color: var(--muted);
+  font: var(--code-size) / var(--code-line) var(--mono);
+  text-align: right;
+  user-select: none;
+}
+
+.gutter span {
+  display: block;
+}
+
+.gutter .error-line {
+  color: var(--error);
+  font-weight: 700;
+}
+
+/* Editor = průhledná textarea nad zvýrazněným <pre>. Oba musí mít přesně stejné písmo a odsazení. */
+.editor {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.editor textarea,
+.editor pre {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 14px;
+  border: 0;
+  font: var(--code-size) / var(--code-line) var(--mono);
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+}
+
+.editor pre {
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.editor textarea {
+  resize: none;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  caret-color: #fff;
+}
+
+.editor textarea::selection {
+  background: rgb(157 145 255 / 30%);
+}
+
+.t-keyword {
+  color: #c792ea;
+}
+
+.t-string {
+  color: #c3e88d;
+}
+
+.t-number {
+  color: #f78c6c;
+}
+
+.t-comment {
+  color: #6c6a80;
+  font-style: italic;
+}
+
+.t-builtin {
+  color: #82aaff;
+}
+
+.t-op {
+  color: #89ddff;
+}
+
+.t-ident,
+.t-punct {
+  color: var(--text);
+}
+
+.output-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 560px;
+}
+
+.output-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+}
+
+.status {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
+.output {
+  flex: 1;
+  margin: 0;
+  padding: 14px;
+  overflow: auto;
+  font: var(--code-size) / var(--code-line) var(--mono);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.output .error {
+  margin-top: 8px;
+  color: var(--error);
+}
+
+.error-msg {
+  white-space: pre-wrap;
+}
+
+.error-snippet {
+  margin-top: 4px;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.reference {
+  padding-top: 24px;
+}
+
+.reference h2 {
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.ref-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.ref-grid pre {
+  margin: 0;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: 13px / 1.6 var(--mono);
+  overflow-x: auto;
+}
+
+code {
+  font-family: var(--mono);
+}
+
+.foot {
+  padding-top: 24px;
+  padding-bottom: 40px;
+  color: var(--muted);
+}
+
+.foot a {
+  color: var(--accent);
+}
+
+@media (max-width: 860px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .editor-wrap {
+    height: 400px;
+  }
+
+  .output-wrap {
+    height: 260px;
+  }
+}

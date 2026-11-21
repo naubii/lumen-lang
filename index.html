@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Lumen – malý programovací jazyk s interpretem v TypeScriptu a hřištěm v prohlížeči." />
+    <title>Lumen · hřiště</title>
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>Lumen</h1>
+        <p>Malý programovací jazyk – lexer, parser a interpret v TypeScriptu. Napiš kód a spusť ho.</p>
+      </div>
+      <div class="toolbar">
+        <label class="visually-hidden" for="examples">Ukázka</label>
+        <select id="examples"></select>
+        <button id="share" type="button">Sdílet odkaz</button>
+        <button id="run" type="button" class="primary" aria-keyshortcuts="Control+Enter">▶ Spustit</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="editor-wrap" aria-label="Editor kódu">
+        <div class="gutter" id="gutter" aria-hidden="true"></div>
+        <div class="editor">
+          <pre class="highlight" aria-hidden="true"><code id="highlight"></code></pre>
+          <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Kód programu"></textarea>
+        </div>
+      </section>
+      <section class="output-wrap" aria-label="Výstup">
+        <div class="output-head">
+          <span>Výstup</span>
+          <span id="status" class="status" role="status">Ctrl + Enter spustí program</span>
+        </div>
+        <pre id="output" class="output"></pre>
+      </section>
+    </main>
+
+    <section class="reference">
+      <h2>Jazyk v kostce</h2>
+      <div class="ref-grid">
+        <pre><code>let x = 10;          // proměnná
+x += 5;              // přiřazení
+let s = "text" + x;  // řetězce
+let a = [1, 2, 3];   // pole
+let m = {"k": 1};    // mapa
+print(a[-1], m["k"]);</code></pre>
+        <pre><code>fn add(a, b) {
+  return a + b;
+}
+let inc = fn(x) { return x + 1; };
+if x > 3 { … } else if … { … } else { … }
+while x > 0 { x -= 1; }
+for v in a { … }   // break; continue;</code></pre>
+        <pre><code>// vestavěné funkce
+len  push  pop  range  keys  has
+map  filter  reduce  sort  join
+split  str  num  type  upper
+min  max  abs  floor  sqrt  print</code></pre>
+      </div>
+      <p class="muted">Nepravdivé jsou jen <code>false</code> a <code>nil</code>. Pole a mapy se předávají odkazem. <code>{</code> na začátku příkazu je blok, mapa musí být ve výrazu.</p>
+    </section>
+
+    <footer class="foot">
+      <a href="https://github.com/neubauerlukas207-cell/lumen-lang">Zdrojový kód</a> ·
+      <a href="https://neubauerlukas207-cell.github.io">Portfolio</a>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
