@@ -1,8 +1,8 @@
 # Lumen
 
-[![CI a nasazení](https://github.com/neubauerlukas207-cell/lumen-lang/actions/workflows/deploy.yml/badge.svg)](https://github.com/neubauerlukas207-cell/lumen-lang/actions/workflows/deploy.yml)
+[![CI a nasazení](https://github.com/naubii/lumen-lang/actions/workflows/deploy.yml/badge.svg)](https://github.com/naubii/lumen-lang/actions/workflows/deploy.yml)
 
-**Hřiště:** <https://neubauerlukas207-cell.github.io/lumen-lang/>
+**Hřiště:** <https://naubii.github.io/lumen-lang/>
 
 Malý dynamicky typovaný programovací jazyk s **vlastním lexerem, parserem a interpretem** v TypeScriptu a hřištěm v prohlížeči. Má funkce jako hodnoty, closures, rekurzi, pole a mapy, cykly a přesné chybové hlášky s řádkem a sloupcem.
 
